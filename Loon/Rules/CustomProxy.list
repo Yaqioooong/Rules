@@ -14,3 +14,6 @@ DOMAIN-SUFFIX,shanhai.sbs
 DOMAIN-SUFFIX,shanhai.cfd
 DOMAIN-SUFFIX,shanhai.click
 DOMAIN-SUFFIX,shanhai.cyou
+
+# 好康的
+DOMAIN-SUFFIX,jable.tv
