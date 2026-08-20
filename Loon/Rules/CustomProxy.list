@@ -1,3 +1,9 @@
+# 规则名称: PushService
+# 规则统计: 1
+
+DOMAIN-SUFFIX,push.apple.com
+
+
 # 规则名称: Airports
 # 规则统计: 7
 
