@@ -1,0 +1,199 @@
+# 将 proxy-groups 下的条目合并到已有 Mihomo 配置。
+# 地区组从已有 proxies 和 proxy-providers 筛选节点。
+# 订阅型节点的测速由各 proxy-provider 的 health-check 负责。
+proxy-groups:
+  - name: Auto
+    type: url-test
+    proxies: [Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Loon-Rule.png
+
+  - name: Manual
+    type: select
+    proxies: [DIRECT, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States, Rare Areas]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Other/Select.png
+
+  - name: Fallback
+    type: fallback
+    proxies: [Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    timeout: 2000
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Other/Fallback.png
+
+  - name: LoadBalance
+    type: load-balance
+    proxies: [Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    timeout: 2000
+    strategy: consistent-hashing
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Other/LoadBalance.png
+
+  - name: Hong Kong
+    type: url-test
+    include-all: true
+    filter: '(?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/HongKong.png
+
+  - name: Macao
+    type: url-test
+    include-all: true
+    filter: '(?i)🇲🇴|澳门|(\b(MO|MAC|Oman|Macau|Macao)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://fastly.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/Macao.png
+
+  - name: Taiwan
+    type: url-test
+    include-all: true
+    filter: '(?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/Taiwan.png
+
+  - name: Japan
+    type: url-test
+    include-all: true
+    filter: '(?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/Japan.png
+
+  - name: South Korea
+    type: url-test
+    include-all: true
+    filter: '(?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/SouthKorea.png
+
+  - name: Singapore
+    type: url-test
+    include-all: true
+    filter: '(?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/Singapore.png
+
+  - name: United States
+    type: url-test
+    include-all: true
+    filter: '(?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/UnitedStates.png
+
+  - name: Rare Areas
+    type: select
+    include-all: true
+    exclude-filter: '(?i)🇭🇰|🇲🇴|🇹🇼|🇯🇵|🇰🇷|🇸🇬|🇺🇸|香港|澳门|台湾|日本|川日|东京|大阪|泉日|埼玉|韩国|韓|首尔|新加坡|狮|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|回国|校园|游戏|🎮|(\b(HK|HKG|Hong|MO|MAC|Oman|Macau|Macao|TW|TWN|Tai|Taiwan|JP|JPN|Japan|KR|KOR|Korea|SG|SGP|Singapore|US|USA|United States|America|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/Flag/WorldMap.png
+
+  - name: Apple
+    type: select
+    proxies: [DIRECT, Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Apple-02.png
+
+  - name: AI
+    type: url-test
+    include-all: true
+    filter: '(?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)|🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)|🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)'
+    exclude-filter: '(?i)回国|校园|游戏|🎮|(\b(GAME)\b)|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG))'
+    empty-fallback: REJECT
+    url: http://cp.cloudflare.com/generate_204
+    expected-status: 204
+    interval: 60
+    tolerance: 50
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/ChatGPT-01.png
+
+  - name: TikTok
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/TikTok-02.png
+
+  - name: CryptoCurrency
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States, Rare Areas]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Bitcoin-02.png
+
+  - name: Telegram
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Telegram-01.png
+
+  - name: GitHub
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/GitHub-02.png
+
+  - name: Google
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Google.png
+
+  - name: Microsoft
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Microsoft.png
+
+  - name: X
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Twitter-02.png
+
+  - name: Meta
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Meta.png
+
+  - name: YouTube
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/YouTube.png
+
+  - name: Spotify
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States, Rare Areas]
+    icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Spotify.png
+
+  - name: Streaming
+    type: select
+    proxies: [Auto, Hong Kong, Macao, Taiwan, Japan, South Korea, Singapore, United States]
+    icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
