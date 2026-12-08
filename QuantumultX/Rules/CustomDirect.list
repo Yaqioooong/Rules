@@ -1,0 +1,5 @@
+# 规则名称: CustomDirect
+# 规则统计: 2
+
+host-suffix, duolingo.cn, direct
+host-suffix, bilibili.com, direct

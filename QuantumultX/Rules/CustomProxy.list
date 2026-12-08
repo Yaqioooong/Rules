@@ -1,0 +1,17 @@
+# 规则名称: CustomProxy
+# 规则统计: 8
+
+host-suffix, push.apple.com, Auto
+
+
+# 规则名称: CustomProxy
+
+host-suffix, shanhai.cfd, Auto
+host-suffix, shanhai.me, Auto
+host-suffix, shanhai.one, Auto
+host-suffix, shanhai.sbs, Auto
+host-suffix, shanhai.click, Auto
+host-suffix, shanhai.cyou, Auto
+
+# 好康的
+host-suffix, jable.tv, Auto
